@@ -16,7 +16,7 @@ use Sample\PaymentWebhookController;
 
 final class PaymentWebhookTest extends TestCase
 {
-    private ?ConfirmedPayment $confirmed;
+    private FakeGateway $gateway;
 
     protected function defineEnvironment($app): void
     {
@@ -39,16 +39,8 @@ final class PaymentWebhookTest extends TestCase
         });
         DB::table('invoices')->insert(['id' => 1, 'amount_cents' => 5000, 'status' => 'open']);
 
-        $this->confirmed = new ConfirmedPayment(invoiceId: 1, amountCents: 5000, approved: true);
-        $this->app->bind(PaymentGateway::class, fn () => new class($this->confirmed) implements PaymentGateway
-        {
-            public function __construct(private readonly ?ConfirmedPayment $payment) {}
-
-            public function find(string $paymentId): ?ConfirmedPayment
-            {
-                return $this->payment;
-            }
-        });
+        $this->gateway = new FakeGateway(new ConfirmedPayment(invoiceId: 1, amountCents: 5000, approved: true));
+        $this->app->instance(PaymentGateway::class, $this->gateway);
         Route::post('/webhook', PaymentWebhookController::class);
     }
 
@@ -94,17 +86,17 @@ final class PaymentWebhookTest extends TestCase
 
     public function test_an_unconfirmed_payment_asks_for_a_retry_and_records_nothing(): void
     {
-        $this->confirmed = null;
+        $this->gateway->payment = null;
         $this->deliver()->assertStatus(503);
         $this->assertSame(0, DB::table('webhook_events')->count());
 
-        $this->confirmed = new ConfirmedPayment(1, 5000, true);
+        $this->gateway->payment = new ConfirmedPayment(1, 5000, true);
         $this->deliver()->assertJson(['result' => 'paid']);
     }
 
     public function test_a_different_amount_is_left_for_review(): void
     {
-        $this->confirmed = new ConfirmedPayment(1, 100, true);
+        $this->gateway->payment = new ConfirmedPayment(1, 100, true);
         $this->deliver()->assertJson(['result' => 'needs_review']);
         $this->assertSame('open', $this->invoiceStatus());
     }
