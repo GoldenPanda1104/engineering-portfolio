@@ -1,0 +1,10 @@
+{
+  "name": "goldenpanda1104/idempotent-webhook-sample",
+  "type": "project",
+  "license": "MIT",
+  "require": { "php": "^8.2", "laravel/framework": "^12.0" },
+  "require-dev": { "orchestra/testbench": "^10.0", "phpunit/phpunit": "^11.5" },
+  "autoload": { "psr-4": { "Sample\\": "src/" } },
+  "autoload-dev": { "psr-4": { "Sample\\Tests\\": "tests/" } },
+  "scripts": { "test": "phpunit tests" }
+}
