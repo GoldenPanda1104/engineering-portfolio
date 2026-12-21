@@ -18,6 +18,6 @@ Each sync creates a snapshot. Comparing two snapshots yields typed events, such 
 
 Unattended syncs need the user's Moodle password. It is encrypted with AES-GCM under a per-user key, and that key is wrapped separately with a key derived from the user's password and with a server key. Anyone holding both the database and the server key can decrypt it. The design reduces the damage of a database leak and does not claim more than that.
 
-## What I would do differently
+## Limitations
 
-Tests concentrate on the ingest endpoint. The snapshot comparison is the easiest part to test and the one where a regression would be least visible, so it should have been covered first.
+Automated tests concentrate on the ingest endpoint. The snapshot comparison does not have its own tests yet.

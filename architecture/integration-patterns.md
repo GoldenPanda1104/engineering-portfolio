@@ -13,7 +13,7 @@ A unique constraint is more reliable than checking first and inserting later, be
 
 ## Payments
 
-A notification is a hint. The payment is confirmed with the gateway, including amount and type, before an invoice is settled. When the gateway cannot confirm, the payment stays pending and a reconciliation step asks again later. A person can trigger that check but cannot approve a payment by hand, since that would allow settling an invoice nobody paid.
+A notification is a hint. The payment is confirmed with the gateway, including amount and type, before an invoice is settled. When the gateway cannot confirm, the payment stays pending and a reconciliation step asks again later. A person can trigger that check but cannot mark an unconfirmed gateway payment as approved, since that would allow settling an invoice nobody paid.
 
 *Trade-off:* a legitimate payment may show as pending for a while. That is easier to repair than income that never existed.
 
@@ -31,7 +31,7 @@ An email, a push message or an analytics event should not undo a valid order. Th
 
 ## Shared services
 
-Identity, billing and notifications are shared across products behind versioned contracts. Products verify tokens locally with public keys, so a request does not need a call to the identity service. A shared service is only worth it once a second product needs it.
+Identity, billing and notifications are shared across products behind defined contracts. Products verify tokens locally with public keys, so a request does not need a call to the identity service. A shared service is only worth it once a second product needs it.
 
 ## Adapters
 

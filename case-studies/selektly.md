@@ -28,6 +28,6 @@ Vector similarity is cheap and repeatable but cannot explain itself. LLM evaluat
 
 Usage is logged per company to make the cost of each feature visible.
 
-## What I would do differently
+## Limitations
 
-Automated coverage focused on application flows, and the scoring had little of it. I would now start with a labelled set of candidate and position pairs and measure ranking changes against it. Automated scoring can also carry bias, so it should support a recruiter's decision and never make it.
+Automated tests cover application flows but not the quality of the scoring. Scores are meant to support a recruiter's decision, not to make it.

@@ -35,7 +35,3 @@ Unit and integration tests cover pricing, orders, authorization and tenant scopi
 ## Delivery
 
 CI builds images tagged by commit. Deployments run migrations and then check that the running version matches the one that was released. Rolling back means deploying an earlier image.
-
-## What I would do differently
-
-I would build the conversation evaluations before tuning prompts. Without them, it is hard to tell an improvement from a change that only helps the example at hand.
